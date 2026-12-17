@@ -13,7 +13,7 @@
             --text-main: #4a4a4a;
             --text-light: #8b9bb4;
             --text-danger: #e74c3c;
-            --text-muted: #aab7c5;
+            --text-muted: #5e6a78;
             --accent-color: #6d5dfc;
             
             --status-ok: #00b894;       /* 绿 */
@@ -209,7 +209,7 @@
 
         tr.status-expired {
             box-shadow: var(--inner-shadow);
-            opacity: 0.8;
+            opacity: 1;
         }
         tr.status-expired td { border: none !important; color: var(--text-muted); }
         tr.status-expired .domain-link { color: var(--text-muted); pointer-events: none; }
@@ -578,12 +578,15 @@
                     remainingSpan.className = 'remaining-days ' + colorClass;
                 });
 
-                // 排序：先按是否过期，再按剩余天数升序
+                // 排序：先按是否过期，未过期按剩余天数从小到大，已过期按过期天数从小到大
                 rowData.sort((a, b) => {
                     const aExpired = a.diffDays < 0;
                     const bExpired = b.diffDays < 0;
                     if (aExpired !== bExpired) {
                         return aExpired ? 1 : -1;  // 过期往后排
+                    }
+                    if (aExpired && bExpired) {
+                        return Math.abs(a.diffDays) - Math.abs(b.diffDays); // 已过期天数从小到大
                     }
                     return a.diffDays - b.diffDays; // 剩余天数少的在前
                 });
